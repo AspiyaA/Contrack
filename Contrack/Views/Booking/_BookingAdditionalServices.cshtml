@@ -1,0 +1,73 @@
+﻿@using Contrack
+@model ContainerBooking
+
+@{
+    var allServices = ViewBag.ContainerAdditionalServices as List<ContainerAdditionalServicesDTO>;
+    var selectedServices = Model.booking.additionalservices ?? new List<BookingAdditionalServicesDTO>();
+    int index = 0;
+}
+
+@if (allServices != null && allServices.Any())
+{
+    <div class="additional-services-holder">
+        <div class="header">Additional services</div>
+        <div class="service-items">
+            @foreach (var service in allServices.OrderBy(x => x.orderby))
+            {
+                var selected = selectedServices.FirstOrDefault(x => x.additionalserviceid.EncryptedValue == service.additionalserviceid.EncryptedValue);
+
+                bool isChecked = selected != null;
+                decimal qty = selected?.quantity ?? 0;
+                <div class="service-item additional-service-row">
+                    <input type="hidden" class="additional-service-id" name="booking.additionalservices[@index].additionalserviceid.EncryptedValue" value="@service.additionalserviceid.EncryptedValue" />
+                    <label>
+                        <input type="checkbox" class="checkbox additional-service-check" @(isChecked ? "checked" : "") />
+                        <span class="item-info">
+                            <span class="item-name">@service.servicename</span>
+                            <span class="item-desc">@service.description</span>
+                        </span>
+                    </label>
+
+                    <div class="item-input">
+                        <span class="input-label">Add hours</span>
+                        <input type="text" datatype="decimal" class="input additional-service-qty" name="booking.additionalservices[@index].quantity" value="@(qty > 0 ? qty.ToString() : "")" min="1" @(isChecked ? "" : "disabled") />
+                    </div>
+                </div>
+                index++;
+            }
+        </div>
+    </div>
+
+    @*<div class="w-full mt-6">
+        <label class="form-label mb-3 block">
+            <span class="head">Additional Services</span>
+        </label>
+
+        @foreach (var service in allServices.OrderBy(x => x.orderby))
+        {
+            var selected = selectedServices.FirstOrDefault(x => x.additionalserviceid.EncryptedValue == service.additionalserviceid.EncryptedValue);
+
+            bool isChecked = selected != null;
+            decimal qty = selected?.quantity ?? 0;
+
+            <div class="additional-service-row mb-3 flex gap-4">
+                <input type="hidden" class="additional-service-id" name="booking.additionalservices[@index].additionalserviceid.EncryptedValue" value="@service.additionalserviceid.EncryptedValue" />
+                <label class="flex items-center gap-2 min-w-[240px]">
+                    <input type="checkbox" class="checkbox additional-service-check" @(isChecked ? "checked" : "") />
+                    <span>@service.servicename</span>
+                </label>
+                <input type="number" class="input w-24 additional-service-qty" name="booking.additionalservices[@index].quantity" value="@(qty > 0 ? qty.ToString() : "")" min="1" @(isChecked ? "" : "disabled") />
+            </div>
+
+            index++;
+        }
+    </div>*@
+
+    @*<div class="flex justify-end mt-6">
+        <button type="button"
+                class="btn btn-primary"
+                onclick="SaveBookingAdditionalServices()">
+            Save Services
+        </button>
+    </div>*@
+}

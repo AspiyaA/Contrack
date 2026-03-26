@@ -1,0 +1,10 @@
+.svn/
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Ignore Chromium binaries
+Contrack/Includes/Chromium/
+*.dll

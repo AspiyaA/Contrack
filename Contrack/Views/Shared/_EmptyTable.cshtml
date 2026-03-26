@@ -1,0 +1,20 @@
+﻿@model Contrack.EmptyTable
+<div class="empty-card">
+    <div class="inner">
+        <div class="emptyicon">
+            @if (!string.IsNullOrEmpty(Model.Icon))
+            {
+                @Html.Raw(Model.Icon)
+            }
+        </div>
+        <h2 class="heading">
+            @Model.Heading
+        </h2>
+        <span class="subheading">
+            @Model.SubHead
+        </span>
+        <span class="button">
+            @Html.Raw(Model.Button)
+        </span>
+    </div>
+</div>

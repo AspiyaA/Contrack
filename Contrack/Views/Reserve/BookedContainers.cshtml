@@ -1,0 +1,286 @@
+﻿@using Contrack;
+@model BookedContainer
+@{
+    ViewBag.Title = "Container Selection";
+    ViewBag.MainManu = "Booking";
+    ViewBag.SubManu = "UnitSelection";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/Booking/booking.css?v=1.0.2" rel="stylesheet" />
+<link href="~/css/Booking/allocation.css?v=1.0.0" rel="stylesheet" />
+<link href="~/css/Booking/container-list.css?v=2.0.2" rel="stylesheet" />
+@Html.Partial("_BookingHeader", Model.booking.bookinguuid)
+
+<div class="container-fluid nobottom">
+    <div class="booking-section full-width flex flex-col">
+        <div class="booking-info">
+            <div class="booking-max-width ">
+                <div class="booking-content">
+                    <div class="flex justify-between items-center">
+                        <div class="page-header-holder">
+                            <span class="head">Allotted Containers</span>
+                            <span class="subhead">Containers that have been assigned and reserved for this booking.</span>
+                        </div>
+                        <div class="flex flex-wrap">
+                            <label class="input input-md">
+                                <i class="ki-filled ki-magnifier"></i>
+                                <input placeholder="Search Container..." type="text" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="left-section">
+                        <div class="allocation-section">
+                            <div class="cont-main-wrapper">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-6 ">
+                                    <div class="container-card">
+                                        <div class="card-top">
+                                            <div>
+                                                <div class="container-number">MSCU1234567</div>
+                                                <div class="container-sub iso">ISO: 20G1</div>
+                                            </div>
+                                            <div class="menu justify-center" data-menu="true">
+                                                <div class="menu-item menu-item-dropdown" data-menu-item-offset="0, 10px" data-menu-item-placement="bottom-end" data-menu-item-placement-rtl="bottom-start" data-menu-item-toggle="dropdown" data-menu-item-trigger="click|lg:click">
+                                                    <button class="menu-toggle btn btn-sm btn-icon btn-light btn-clear">
+                                                        <i class="ki-filled ki-dots-vertical"></i>
+                                                    </button>
+                                                    <div class="menu-dropdown menu-default w-full max-w-[200px]" data-menu-dismiss="true">
+
+                                                        <div class="menu-item">
+                                                            <a class="menu-link" href="javascript:void(0);">
+                                                                <span class="menu-icon">
+                                                                    <i class="ki-filled ki-notepad-edit"></i>
+                                                                </span>
+                                                                <span class="menu-title">
+                                                                    Edit
+                                                                </span>
+                                                            </a>
+                                                        </div>
+
+                                                        <div class="menu-item">
+                                                            <a class="menu-link" href="javascript:void(0);" onclick="DeleteQuotation('')">
+                                                                <span class="menu-icon">
+                                                                    <i class="ki-filled ki-trash text-danger"></i>
+                                                                </span>
+                                                                <span class="menu-title text-danger">
+                                                                    Delete
+                                                                </span>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="divider">
+                                            <img src="~/assets/img/Vector 184.svg" />
+                                        </div>
+
+                                        <div class="container-sub bottom-text">Dry - 20 feet Container</div>
+
+                                        <div class="owned-row">
+                                            <span class="owned">
+                                                <img src="/assets/img/user.svg" class="owned-img" />
+                                                OWNED
+                                            </span>
+                                        </div>
+
+
+                                        <div class="route-box">
+                                            <div class="route-top">
+                                                <div class="route-side">
+                                                    <img src="/assets/img/india.svg" alt="India" class="route-flag" />
+                                                    <div class="route-info">
+                                                        <div class="route-label">POL</div>
+                                                        <div class="route-value">
+                                                            Chennai
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="route-arrow"></div>
+                                                <div class="route-side right">
+                                                    <div class="route-info">
+                                                        <div class="route-label">POD</div>
+                                                        <div class="route-value">
+                                                            New York
+                                                        </div>
+                                                    </div>
+                                                    <img src="/assets/img/usa.svg" alt="USA" class="route-flag" />
+                                                </div>
+                                            </div>
+                                            <div class="voyage">
+                                                Voyage: <span>AE1 / 24N</span>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="location-row">
+                                            <i class="ki-filled ki-geolocation"></i>
+                                            Current Location (Chennai Port)
+                                        </div>
+
+                                        @*<div class="status-footer">
+                                                <span>In Transit</span>
+                                                <span class="">75%</span>
+                                            </div>
+
+                                            <div class="progress-wrapper">
+                                                <div class="progress-fill"><img src="~/assets/img/Vector 186.png" /></div>
+                                            </div>*@
+                                    </div>
+                                    <div class="container-card red">
+                                        <div class="card-top">
+                                            <div>
+                                                <div class="container-number-red">MSCU1234567</div>
+                                                <div class="container-sub iso">ISO: 20G1</div>
+                                            </div>
+                                            <span class="menu-dots">⋮</span>
+                                        </div>
+
+                                        <div class="divider">
+                                            <img src="~/assets/img/Vector 184.svg" />
+                                        </div>
+
+                                        <div class="container-sub bottom-text">Dry - 20 feet Container</div>
+
+                                        <div class="owned-row">
+                                            <span class="owned">
+                                                <img src="/assets/img/user.svg" class="owned-img" />
+                                                OWNED
+                                            </span>
+                                        </div>
+
+
+                                        <div class="route-box">
+                                            <div class="route-top">
+                                                <div class="route-side">
+                                                    <img src="/assets/img/india.svg" alt="India" class="route-flag" />
+                                                    <div class="route-info">
+                                                        <div class="route-label">POL</div>
+                                                        <div class="route-value">
+                                                            Chennai
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="route-arrow"></div>
+                                                <div class="route-side right">
+                                                    <div class="route-info">
+                                                        <div class="route-label">POD</div>
+                                                        <div class="route-value">
+                                                            New York
+                                                        </div>
+                                                    </div>
+                                                    <img src="/assets/img/usa.svg" alt="USA" class="route-flag" />
+                                                </div>
+                                            </div>
+                                            <div class="voyage">
+                                                Voyage: <span>AE1 / 24N</span>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <div class="location-row">
+                                            <i class="ki-filled ki-geolocation"></i>
+                                            Current Location (Chennai Port)
+                                        </div>
+
+                                        @*<div class="status-footer">
+                                                <span>Delayed</span>
+                                                <span class="">75%</span>
+                                            </div>*@
+
+                                        @*<div class="progress-wrapper">
+                                                <div class="progress-fill"><img src="~/assets/img/Vector 187.svg" /></div>
+                                            </div>*@
+                                    </div>
+                                    <div class="container-card">
+                                        <div class="card-top">
+                                            <div>
+                                                <div class="container-number">MSCU1234567</div>
+                                                <div class="container-sub iso">ISO: 20G1</div>
+                                            </div>
+                                            <span class="menu-dots">⋮</span>
+                                        </div>
+
+                                        <div class="divider">
+                                            <img src="~/assets/img/Vector 184.svg" />
+                                        </div>
+
+                                        <div class="container-sub bottom-text">Dry - 20 feet Container</div>
+
+                                        <div class="owned-row">
+                                            <span class="owned">
+                                                <img src="/assets/img/user.svg" class="owned-img" />
+                                                OWNED
+                                            </span>
+                                        </div>
+
+
+                                        <div class="route-box">
+                                            <div class="route-top">
+                                                <div class="route-side">
+                                                    <img src="/assets/img/india.svg" alt="India" class="route-flag" />
+                                                    <div class="route-info">
+                                                        <div class="route-label">POL</div>
+                                                        <div class="route-value">
+                                                            Chennai
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="route-arrow"></div>
+                                                <div class="route-side right">
+                                                    <div class="route-info">
+                                                        <div class="route-label">POD</div>
+                                                        <div class="route-value">
+                                                            New York
+                                                        </div>
+                                                    </div>
+                                                    <img src="/assets/img/usa.svg" alt="USA" class="route-flag" />
+                                                </div>
+                                            </div>
+                                            <div class="voyage">
+                                                Voyage: <span>AE1 / 24N</span>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <div class="location-row">
+                                            <i class="ki-filled ki-geolocation"></i>
+
+                                            Current Location (Chennai Port)
+                                        </div>
+
+                                        @*<div class="status-footer">
+                                                <span>On Time</span>
+                                                <span class="">100%</span>
+                                            </div>
+
+                                            <div class="progress-wrapper">
+                                                <div class="progress-fill"><img src="~/assets/img/Vector 188.svg" /></div>
+                                            </div>*@
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="modalsection">
+</div>
+
+@section PageScripts
+{
+
+}
